@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MJ BikeJá — Entregas de bike em Itamaraju</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <div class="logo">MJ</div>
+  <div>
+    <h1>MJ BikeJá</h1>
+    <p>Entrega de bike — Itamaraju-BA · Só bicicleta 🚲</p>
+  </div>
+</header>
+
+<nav id="tabs">
+  <button data-tab="pedir" class="active">Pedir entrega</button>
+  <button data-tab="acompanhar">Acompanhar</button>
+  <button data-tab="parceiro">Parceiro</button>
+  <button data-tab="dono">Sou o MJ</button>
+</nav>
+
+<main>
+  <!-- PEDIR -->
+  <section id="tab-pedir" class="tab active">
+    <div class="card">
+      <h2>O que vai entregar?</h2>
+      <div class="items" id="items">
+        <button data-item="lanche" class="selected">🍔<br>Lanche</button>
+        <button data-item="caixa">📦<br>Caixa pequena</button>
+        <button data-item="sacola">🛍️<br>Sacola</button>
+      </div>
+      <p class="preco">Entregas <strong>a partir de R$ 10</strong>. Bairro mais longe: preço a combinar.</p>
+      <label>Seu nome
+        <input id="c-nome" autocomplete="name" placeholder="Ex.: Maria">
+      </label>
+      <label>Seu zap
+        <input id="c-zap" inputmode="tel" autocomplete="tel" placeholder="Ex.: 73 99999-9999">
+      </label>
+      <label>Sai de onde?
+        <input id="c-sai" placeholder="Ex.: Rua São José, centro">
+      </label>
+      <label>Vai para onde?
+        <input id="c-vai" placeholder="Ex.: Bairro Novo Prado">
+      </label>
+      <label>Recado (se quiser)
+        <input id="c-recado" placeholder="Ex.: entregar na portaria">
+      </label>
+      <label>Quem vai entregar?
+        <select id="c-entregador">
+          <option value="qualquer">Qualquer entregador (quem aceitar primeiro)</option>
+          <option value="mj">Só o MJ</option>
+        </select>
+      </label>
+      <button class="big" id="btn-pedir">Pedir entrega 🚲</button>
+      <p class="erro" id="erro-pedir"></p>
+    </div>
+    <div class="card hidden" id="pedido-feito"></div>
+  </section>
+
+  <!-- ACOMPANHAR -->
+  <section id="tab-acompanhar" class="tab">
+    <div class="card">
+      <h2>Acompanhar meu pedido</h2>
+      <label>Código do pedido
+        <input id="a-codigo" placeholder="Ex.: MJ-AB12CD34" autocapitalize="characters">
+      </label>
+      <button class="big" id="btn-acompanhar">Ver como está</button>
+      <p class="erro" id="erro-acompanhar"></p>
+      <div id="acompanhar-resultado"></div>
+    </div>
+  </section>
+
+  <!-- PARCEIRO -->
+  <section id="tab-parceiro" class="tab">
+    <div class="card" id="parceiro-login">
+      <h2>Área do parceiro</h2>
+      <p>Você ganha <strong>80% de cada entrega</strong>: numa entrega de R$ 10, são R$ 8 seus.
+      Só entrega com o código de 4 números que quem recebe te falar. Sem código, volta com o pedido.</p>
+      <label>Seu código secreto (o MJ te mandou)
+        <input id="p-codigo" autocapitalize="characters" placeholder="Digite seu código">
+      </label>
+      <button class="big" id="btn-parceiro-entrar">Entrar</button>
+      <p class="erro" id="erro-parceiro"></p>
+    </div>
+    <div id="parceiro-painel" class="hidden"></div>
+  </section>
+
+  <!-- DONO -->
+  <section id="tab-dono" class="tab">
+    <div class="card" id="dono-login">
+      <h2>Sou o MJ</h2>
+      <label>Senha do MJ
+        <input id="d-senha" type="password" placeholder="Digite sua senha">
+      </label>
+      <button class="big" id="btn-dono-entrar">Entrar</button>
+      <p class="erro" id="erro-dono"></p>
+    </div>
+    <div id="dono-painel" class="hidden"></div>
+  </section>
+</main>
+
+<footer>
+  <p>MJ BikeJá · Itamaraju-BA · Zap: 73 99923-3258</p>
+</footer>
+<script src="/app.js"></script>
+</body>
+</html>
